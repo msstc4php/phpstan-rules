@@ -1,0 +1,15 @@
+# Files and directories below are excluded from `composer install` of
+# tagged releases (Packagist downloads = `git archive` of the tag).
+
+/.gitattributes        export-ignore
+/.gitignore            export-ignore
+/.phpunit.cache        export-ignore
+/.php-cs-fixer.cache   export-ignore
+/phpunit.xml.dist      export-ignore
+/tests                 export-ignore
+
+# Enforce LF in archive so downstream installs are deterministic.
+*.php  text eol=lf
+*.json text eol=lf
+*.neon text eol=lf
+*.md   text eol=lf

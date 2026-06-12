@@ -1,0 +1,18 @@
+# Internal PHPStan config for self-testing this package.
+# Consumers do NOT use this file — they get the rules via composer
+# (extension.neon is auto-loaded by phpstan/extension-installer in the
+# consumer's project).
+includes:
+    - extension.neon
+
+parameters:
+    level: 9
+    phpVersion: 80400
+    paths:
+        - src/
+        - tests/
+    excludePaths:
+        # Fixture intentionally contains rule violations — keep it
+        # out of the main analysis so it's only checked by the rule
+        # under test.
+        - tests/unit/Rules/Fixture/*

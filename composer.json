@@ -1,0 +1,42 @@
+{
+    "name": "msstc4php/phpstan-rules",
+    "description": "PHPStan rules and disallowed-calls defaults for Symfony bundles built from msstc4php/skeleton-bundle.",
+    "type": "phpstan-extension",
+    "license": "MIT",
+    "keywords": ["phpstan", "phpstan-extension", "symfony", "ddd", "hexagonal"],
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "require": {
+        "php": ">=8.4",
+        "phpstan/phpstan": "^2.1",
+        "spaze/phpstan-disallowed-calls": "^4.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.55",
+        "phpstan/extension-installer": "^1.4",
+        "phpunit/phpunit": ">=10.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "MSSTC4PHP\\PHPStanRules\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "MSSTC4PHP\\PHPStanRules\\Test\\Unit\\": "tests/unit/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "phpstan/extension-installer": true
+        },
+        "sort-packages": true
+    },
+    "extra": {
+        "phpstan": {
+            "includes": [
+                "extension.neon"
+            ]
+        }
+    }
+}

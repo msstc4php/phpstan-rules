@@ -1,0 +1,143 @@
+# Auto-loaded by phpstan/extension-installer when this package is
+# installed as a require-dev dependency.
+#
+# The defaults below assume the consumer follows the layer layout from
+# msstc4php/skeleton-bundle (Domain, DomainService, Application, Infrastructure,
+# Presentation, ApiPlatform, Framework, DependencyInjection). A consumer
+# that uses a different layout should override `allowIn` selectively in
+# its own phpstan-ci.neon.
+
+services:
+    -
+        class: MSSTC4PHP\PHPStanRules\Rules\PresentationCannotCallDomainMutatorsRule
+        tags:
+            - phpstan.rules.rule
+
+parameters:
+    # -----------------------------------------------------------------------
+    # spaze/phpstan-disallowed-calls — guard architectural boundaries that
+    # deptrac cannot express. The plugin itself is pulled in as a require
+    # of this package, so consumers do not list it directly.
+    # -----------------------------------------------------------------------
+
+    disallowedFunctionCalls:
+        # Debug output must never reach committed code.
+        -
+            function: 'var_dump()'
+            message: 'debug noise; remove or use Psr\Log\LoggerInterface'
+            allowIn: ['tests/**']
+        -
+            function: 'print_r()'
+            message: 'debug noise; remove or use Psr\Log\LoggerInterface'
+            allowIn: ['tests/**']
+        -
+            function: 'var_export()'
+            message: 'debug noise; remove or use Psr\Log\LoggerInterface'
+            allowIn: ['tests/**']
+        -
+            function: 'dump()'
+            message: 'debug noise (symfony/var-dumper); remove'
+            allowIn: ['tests/**']
+        -
+            function: 'dd()'
+            message: 'debug noise (symfony/var-dumper); remove'
+            allowIn: ['tests/**']
+
+        # Logging must go through PSR-3.
+        -
+            function: 'error_log()'
+            message: 'inject Psr\Log\LoggerInterface and call ->error() instead'
+            allowIn: ['tests/**']
+
+        # Hard exits break Symfony lifecycle and PHPUnit reporting.
+        -
+            function: 'exit()'
+            message: 'throw an exception or return a Response; do not call exit()'
+            allowIn: ['tests/**']
+        -
+            function: 'die()'
+            message: 'throw an exception or return a Response; do not call die()'
+            allowIn: ['tests/**']
+
+        # Weak / surprising randomness.
+        -
+            function: 'rand()'
+            message: 'use random_int() for cryptographic randomness, or mt_rand() if non-secret'
+        -
+            function: 'uniqid()'
+            message: 'uniqid() is not cryptographically secure; use Symfony\Component\Uid\Uuid or random_bytes()'
+
+    disallowedClasses:
+        # Doctrine ORM internals must not leak past Infrastructure.
+        -
+            class: 'Doctrine\ORM\EntityManagerInterface'
+            message: 'EntityManager is an Infrastructure concern; outside Infrastructure depend on Domain\Repository interfaces'
+            allowIn:
+                - 'src/Infrastructure/**'
+                - 'tests/**'
+        -
+            class: 'Doctrine\ORM\EntityManager'
+            message: 'EntityManager is an Infrastructure concern; outside Infrastructure depend on Domain\Repository interfaces'
+            allowIn:
+                - 'src/Infrastructure/**'
+                - 'tests/**'
+        -
+            class: 'Doctrine\DBAL\Connection'
+            message: 'DBAL Connection is an Infrastructure concern; outside Infrastructure use Domain\Repository or an Infrastructure-internal abstraction'
+            allowIn:
+                - 'src/Infrastructure/**'
+                - 'tests/**'
+
+        # Doctrine ODM internals must not leak past Infrastructure.
+        -
+            class: 'Doctrine\ODM\MongoDB\DocumentManager'
+            message: 'DocumentManager is an Infrastructure concern; outside Infrastructure depend on Domain\DocumentRepository interfaces'
+            allowIn:
+                - 'src/Infrastructure/**'
+                - 'tests/**'
+
+        # HTTP Request is a driving-adapter concept; converting to a
+        # Command/Query DTO is the layer boundary. Domain/Application
+        # must NOT see it.
+        -
+            class: 'Symfony\Component\HttpFoundation\Request'
+            message: 'HTTP Request is a driving-adapter concern; convert to a Command/Query DTO before crossing into Application/Domain'
+            allowIn:
+                - 'src/Presentation/**'
+                - 'src/ApiPlatform/**'
+                - 'src/Framework/**'
+                - 'tests/**'
+
+        # Symfony Security helper exposes current identity globally —
+        # the service-locator anti-pattern for auth. Use cases must
+        # receive identity as part of their input DTO.
+        -
+            class: 'Symfony\Bundle\SecurityBundle\Security'
+            message: 'Security helper is a driving-adapter concern; pass identity into Application via use-case DTO'
+            allowIn:
+                - 'src/Presentation/**'
+                - 'src/ApiPlatform/**'
+                - 'src/Framework/**'
+                - 'tests/**'
+        -
+            class: 'Symfony\Component\Security\Core\Security'
+            message: 'Security helper is a driving-adapter concern; pass identity into Application via use-case DTO'
+            allowIn:
+                - 'src/Presentation/**'
+                - 'src/ApiPlatform/**'
+                - 'src/Framework/**'
+                - 'tests/**'
+
+        # Service Locator anti-pattern.
+        -
+            class: 'Symfony\Component\DependencyInjection\ContainerInterface'
+            message: 'Service Locator anti-pattern; inject specific services via the constructor'
+            allowIn:
+                - 'src/DependencyInjection/**'
+                - 'tests/**'
+        -
+            class: 'Psr\Container\ContainerInterface'
+            message: 'Service Locator anti-pattern; inject specific services via the constructor'
+            allowIn:
+                - 'src/DependencyInjection/**'
+                - 'tests/**'

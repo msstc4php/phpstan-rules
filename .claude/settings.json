@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "spd-say \"Need review\" 2>/dev/null || true"
+          }
+        ]
+      }
+    ]
+  }
+}
