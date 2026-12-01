@@ -1,6 +1,6 @@
 {
     "name": "msstc4php/phpstan-rules",
-    "description": "PHPStan rules and disallowed-calls defaults for Symfony bundles built from msstc4php/skeleton-bundle.",
+    "description": "PHPStan rules and disallowed-calls defaults for Symfony bundles with a hexagonal layer layout.",
     "type": "phpstan-extension",
     "license": "MIT",
     "keywords": ["phpstan", "phpstan-extension", "symfony", "ddd", "hexagonal"],

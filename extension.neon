@@ -1,8 +1,7 @@
 # Auto-loaded by phpstan/extension-installer when this package is
 # installed as a require-dev dependency.
 #
-# The defaults below assume the consumer follows the layer layout from
-# msstc4php/skeleton-bundle (Domain, DomainService, Application, Infrastructure,
+# The defaults below assume the consumer follows the hexagonal layer layout (Domain, DomainService, Application, Infrastructure,
 # Presentation, ApiPlatform, Framework, DependencyInjection). A consumer
 # that uses a different layout should override `allowIn` selectively in
 # its own phpstan-ci.neon.

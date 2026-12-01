@@ -1,7 +1,7 @@
 # msstc4php/phpstan-rules
 
-PHPStan rules and `disallowed-calls` defaults shared across Symfony
-bundles built from [`msstc4php/skeleton-bundle`](https://github.com/msstc4php/skeleton-bundle).
+PHPStan rules and `disallowed-calls` defaults for Symfony bundles that follow
+a hexagonal layer layout (`Domain`, `DomainService`, `Application`, `Infrastructure`, `Presentation`, `ApiPlatform`, `Framework`, `DependencyInjection`).
 
 ## What's inside
 
@@ -33,9 +33,8 @@ A curated `disallowedFunctionCalls` + `disallowedClasses` set for
 - Symfony Security helper leaking into `Application/Domain`,
 - Service Locator anti-pattern (`ContainerInterface`).
 
-`allowIn` rules assume the layer layout from
-`msstc4php/skeleton-bundle` (`src/Infrastructure/**`, `src/Presentation/**`,
-…). Consumers with a different layout can override individual entries
+`allowIn` rules assume that layer layout (`src/Infrastructure/**`,
+`src/Presentation/**`, …). Consumers with a different layout can override individual entries
 in their own `phpstan-ci.neon`.
 
 ## Install

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this package is
 
-A PHPStan extension (`type: phpstan-extension`) shipping custom rules plus curated `spaze/phpstan-disallowed-calls` defaults for Symfony bundles built from `msstc4php/skeleton-bundle`. It is consumed as a `require-dev` dependency; `phpstan/extension-installer` auto-loads `extension.neon` in the consumer project. There is no application runtime — this repo only produces static-analysis configuration.
+A PHPStan extension (`type: phpstan-extension`) shipping custom rules plus curated `spaze/phpstan-disallowed-calls` defaults for Symfony bundles with the skeleton-bundle hexagonal layer layout. It is consumed as a `require-dev` dependency; `phpstan/extension-installer` auto-loads `extension.neon` in the consumer project. There is no application runtime — this repo only produces static-analysis configuration.
 
 ## Commands
 
@@ -13,7 +13,7 @@ vendor/bin/phpunit                              # unit tests
 vendor/bin/phpstan analyse --memory-limit=512M  # self-analysis (uses phpstan.dist.neon, level 9)
 ```
 
-No composer scripts are defined. No CI. No formatter is wired up despite `friendsofphp/php-cs-fixer` being installed — do not assume a `cs-fix` step exists.
+No composer scripts are defined. CI (`.github/workflows/ci.yml`) runs `composer validate`, PHPUnit and PHPStan on PHP 8.4/8.5 (highest) and 8.4 (lowest). No formatter is wired up despite `friendsofphp/php-cs-fixer` being installed — do not assume a `cs-fix` step exists.
 
 ## PHP requirements
 
