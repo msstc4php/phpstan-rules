@@ -29,10 +29,22 @@ parameters:
             function: 'print_r()'
             message: 'debug noise; remove or use Psr\Log\LoggerInterface'
             allowIn: ['tests/**']
+            # With $return = true it only formats a value (exception messages, generated PHP files).
+            allowParamsAnywhere:
+                -
+                    position: 2
+                    name: 'return'
+                    value: true
         -
             function: 'var_export()'
             message: 'debug noise; remove or use Psr\Log\LoggerInterface'
             allowIn: ['tests/**']
+            # With $return = true it only formats a value (exception messages, generated PHP files).
+            allowParamsAnywhere:
+                -
+                    position: 2
+                    name: 'return'
+                    value: true
         -
             function: 'dump()'
             message: 'debug noise (symfony/var-dumper); remove'
@@ -133,6 +145,8 @@ parameters:
             message: 'Service Locator anti-pattern; inject specific services via the constructor'
             allowIn:
                 - 'src/DependencyInjection/**'
+                # The bundle class wires the container too (AbstractBundle::loadExtension(), boot()).
+                - 'src/*Bundle.php'
                 - 'tests/**'
         -
             class: 'Psr\Container\ContainerInterface'

@@ -24,9 +24,9 @@ Debug output must never reach committed code. All five allowed only in
 | `dump()` | debug noise (symfony/var-dumper); remove |
 | `dd()` | debug noise (symfony/var-dumper); remove |
 
-> `print_r`/`var_export` with `$return = true` are still flagged — if you
-> genuinely need a string representation, that is a (rare) candidate for a
-> consumer-side `allowParamsAnywhere` override.
+> `print_r`/`var_export` with a literal `$return = true` (positional or named) are allowed
+> anywhere: they only format a value, for an exception message or a generated PHP file.
+> A `$return` that is not the literal `true` is still flagged.
 
 ### Logging boundary
 
@@ -112,13 +112,16 @@ requires booting the security system.
 
 | Class | allowIn |
 |-------|---------|
-| `Symfony\Component\DependencyInjection\ContainerInterface` | `src/DependencyInjection/**`, `tests/**` |
+| `Symfony\Component\DependencyInjection\ContainerInterface` | `src/DependencyInjection/**`, `src/*Bundle.php`, `tests/**` |
 | `Psr\Container\ContainerInterface` | `src/DependencyInjection/**`, `tests/**` |
 
 Rationale: pulling services from the container hides dependencies from the
 constructor signature, defeats compile-time wiring checks, and couples the
 class to the container. The `DependencyInjection/` exception exists because
-bundle Extension classes legitimately receive a `ContainerBuilder`.
+bundle Extension classes legitimately receive a `ContainerBuilder`; the bundle class
+wires the container as well (`AbstractBundle::loadExtension()`, `boot()`). A keyed locator
+of a few services is typed `Symfony\Contracts\Service\ServiceProviderInterface<T>`: it
+names what it holds, and the full container does not satisfy it.
 
 ## Override mechanics (consumer side)
 
