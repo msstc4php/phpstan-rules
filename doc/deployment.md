@@ -99,7 +99,7 @@ must be able to take patches blindly.
 
 | Constraint | Why this floor |
 |------------|----------------|
-| `php >= 8.4` | language baseline for the bundle family; rules may assume 8.4 semantics (e.g. relying on `private(set)` for the property-write gap) |
+| `php >= 8.2` | language baseline for the bundle family; the rules must run on 8.2, while the property-write gap is left to consumers on 8.4 (`private(set)`) |
 | `phpstan/phpstan ^2.1` | rule API (`IdentifierRuleError`, `RuleErrorBuilder` chain) is the 2.x surface |
 | `spaze/phpstan-disallowed-calls ^4.0` | `disallowedFunctionCalls`/`disallowedClasses` config shape is the 4.x schema |
 

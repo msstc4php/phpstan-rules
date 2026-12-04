@@ -13,11 +13,11 @@ vendor/bin/phpunit                              # unit tests
 vendor/bin/phpstan analyse --memory-limit=512M  # self-analysis (uses phpstan.dist.neon, level 9)
 ```
 
-No composer scripts are defined. CI (`.github/workflows/ci.yml`) runs `composer validate`, PHPUnit and PHPStan on PHP 8.4/8.5 (highest) and 8.4 (lowest). No formatter is wired up despite `friendsofphp/php-cs-fixer` being installed — do not assume a `cs-fix` step exists.
+No composer scripts are defined. CI (`.github/workflows/ci.yml`) runs `composer validate`, PHPUnit and PHPStan on PHP 8.2–8.5 (highest) and 8.2 (lowest). No formatter is wired up despite `friendsofphp/php-cs-fixer` being installed — do not assume a `cs-fix` step exists.
 
 ## PHP requirements
 
-- Minimum PHP **8.4** (`composer.json` `"php": ">=8.4"`, `phpVersion: 80400` in `phpstan.dist.neon`).
+- Minimum PHP **8.2** (`composer.json` `"php": ">=8.2"`, `phpVersion` 80200–80499 (the lowest PHPStan 2.1 rejects 80599) in `phpstan.dist.neon`): the bundle family supports PHP 8.2. `#[\Override]` is only an attribute on 8.2, so it is safe; no 8.3+ syntax (typed class constants, property hooks).
 - Every PHP file: `declare(strict_types=1);`.
 - Every method overriding a parent or interface method: `#[\Override]` attribute.
 - Otherwise PSR-12.

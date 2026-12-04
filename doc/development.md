@@ -23,7 +23,7 @@ phpstan-rules/
 
 ## Environment & commands
 
-Requirements: PHP ≥ 8.4 (`phpVersion: 80400` in self-analysis).
+Requirements: PHP ≥ 8.2 (`phpVersion` 80200–80499 in self-analysis).
 
 ```bash
 composer install

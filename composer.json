@@ -7,7 +7,7 @@
     "minimum-stability": "stable",
     "prefer-stable": true,
     "require": {
-        "php": ">=8.4",
+        "php": ">=8.2",
         "phpstan/phpstan": "^2.1",
         "spaze/phpstan-disallowed-calls": "^4.0"
     },
